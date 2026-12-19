@@ -1,0 +1,1959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WICKED FITS | Shop All Products</title>
+    <meta name="description" content="Shop premium streetwear, clothing, sneakers, bags and jewelry at WICKED FITS.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* ==========================
+           1. GLOBAL SETTINGS
+        =========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #080808;
+            color: #fff;
+        }
+
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --white: #fff;
+            --gray: #aaa;
+            --dark: #151515;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* ==========================
+           2. PROMOTION BAR
+        =========================== */
+
+        .top-bar {
+            background: var(--green);
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* ==========================
+           3. NAVIGATION
+        =========================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, .97);
+            border-bottom: 1px solid #252525;
+            backdrop-filter: blur(15px);
+        }
+
+        .navbar {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 19px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 19px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .nav-icons a:hover {
+            color: var(--green);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: var(--green);
+            color: #000;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            color: white;
+            font-size: 23px;
+        }
+
+        /* ==========================
+           4. SHOP BANNER
+        =========================== */
+
+        .shop-banner {
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.45)),
+                url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;
+            overflow: hidden;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            margin-left: 8%;
+            animation: slideUp 1s ease;
+        }
+
+        .banner-content small {
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .banner-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(55px, 9vw, 95px);
+            text-transform: uppercase;
+            line-height: 1;
+            margin: 18px 0;
+        }
+
+        .banner-content h1 span {
+            color: var(--green);
+        }
+
+        .banner-content p {
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================
+           5. SHOP INFORMATION
+        =========================== */
+
+        .breadcrumb {
+            padding: 25px 0;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--green);
+        }
+
+        .shop-heading {
+            text-align: center;
+            padding: 35px 0;
+        }
+
+        .shop-heading span {
+            color: var(--green);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .shop-heading h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 45px;
+            margin: 10px 0;
+        }
+
+        .shop-heading p {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* ==========================
+           6. SEARCH AND FILTERS
+        =========================== */
+
+        .shop-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 25px 0;
+            border-top: 1px solid #292929;
+            border-bottom: 1px solid #292929;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 1px solid #393939;
+            background: #151515;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--green);
+            color: #000;
+            border-color: var(--green);
+        }
+
+        .tool-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .shop-search {
+            display: flex;
+            border: 1px solid #444;
+            background: #151515;
+            padding: 10px 12px;
+        }
+
+        .shop-search input {
+            width: 170px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 11px;
+        }
+
+        .shop-search i {
+            color: var(--green);
+        }
+
+        .sort-select {
+            background: #151515;
+            color: white;
+            border: 1px solid #444;
+            padding: 10px;
+            font-size: 10px;
+            outline: none;
+        }
+
+        .sort-select option {
+            background: #151515;
+        }
+
+        .product-count {
+            padding: 20px 0;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .product-count span {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* ==========================
+           7. PRODUCT GRID
+        =========================== */
+
+        .products-section {
+            padding-bottom: 100px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: #151515;
+            position: relative;
+            overflow: hidden;
+            transition: .4s;
+            border: 1px solid transparent;
+            animation: productAppear .6s ease both;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            border-color: #333;
+        }
+
+        @keyframes productAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-image {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background: #202020;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-label {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            z-index: 2;
+            background: var(--green);
+            color: #000;
+            padding: 6px 10px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-category {
+            color: var(--green);
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .product-info h3 {
+            font-size: 13px;
+            margin: 9px 0;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .product-old-price {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 11px;
+            margin-left: 7px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .add-cart {
+            width: 100%;
+            padding: 12px 8px;
+            background: var(--green);
+            border: none;
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .add-cart:hover {
+            background: white;
+        }
+
+        .add-cart.added {
+            background: white;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            padding: 80px 15px;
+            color: #aaa;
+            grid-column: 1 / -1;
+        }
+
+        .no-products i {
+            color: var(--green);
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .no-products h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .no-products button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: var(--green);
+            border: none;
+            font-weight: 800;
+        }
+
+        /* ==========================
+           8. PROMOTIONAL SECTION
+        =========================== */
+
+        .shop-promo {
+            margin-bottom: 90px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            padding: 50px 8%;
+            background:
+                linear-gradient(90deg, #000, rgba(0,0,0,.5)),
+                url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85') center/cover;
+        }
+
+        .shop-promo h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(35px, 6vw, 65px);
+            text-transform: uppercase;
+        }
+
+        .shop-promo h2 span {
+            color: var(--green);
+        }
+
+        .shop-promo p {
+            color: #ddd;
+            font-size: 12px;
+            margin: 12px 0 20px;
+        }
+
+        .promo-btn {
+            display: inline-block;
+            background: var(--green);
+            color: #000;
+            padding: 13px 23px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* ==========================
+           9. FOOTER
+        =========================== */
+
+        footer {
+            background: #050505;
+            border-top: 1px solid #292929;
+            padding: 65px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--green);
+        }
+
+        .footer-about p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.9;
+            max-width: 300px;
+            margin-top: 15px;
+        }
+
+        .footer-column h3 {
+            color: var(--green);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #999;
+            font-size: 11px;
+            margin-bottom: 13px;
+            transition: .3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--green);
+            padding-left: 5px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            width: 34px;
+            height: 34px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .socials a:hover {
+            background: var(--green);
+            color: black;
+        }
+
+        .copyright {
+            border-top: 1px solid #292929;
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 10px;
+        }
+
+        /* ==========================
+           10. RESPONSIVE DESIGN
+        =========================== */
+
+        @media(max-width: 1100px) {
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                min-height: 75px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #111;
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                border-top: 1px solid #333;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .shop-tools {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .navbar {
+                gap: 12px;
+            }
+
+            .nav-icons {
+                gap: 13px;
+            }
+
+            .shop-banner {
+                min-height: 300px;
+                background-position: 60% center;
+            }
+
+            .banner-content h1 {
+                font-size: 55px;
+            }
+
+            .shop-heading h2 {
+                font-size: 35px;
+            }
+
+            .product-grid {
+                gap: 10px;
+            }
+
+            .product-image {
+                height: 190px;
+            }
+
+            .product-info {
+                padding: 11px;
+            }
+
+            .product-info h3 {
+                font-size: 11px;
+            }
+
+            .product-price {
+                font-size: 12px;
+            }
+
+            .filter-buttons {
+                gap: 5px;
+            }
+
+            .filter-btn {
+                padding: 9px 10px;
+                font-size: 9px;
+            }
+
+            .shop-search {
+                width: 100%;
+            }
+
+            .shop-search input {
+                width: 100%;
+            }
+
+            .tool-right {
+                width: 100%;
+            }
+
+            .sort-select {
+                flex: 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 12px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- PROMOTION BAR -->
+
+    <div class="top-bar">
+        WICKED FITS — OWN YOUR STYLE. RULE YOUR STREET.
+    </div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                WICKED<span> FITS.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="shoes.html">Shoes</a></li>
+                <li><a href="bags.html">Bags</a></li>
+                <li><a href="jewelry.html">Jewelry</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+            </ul>
+
+            <div class="nav-icons">
+
+                <a href="account.html" aria-label="My account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="shopping-cart.html" class="cart-icon" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- SHOP BANNER -->
+
+    <section class="shop-banner">
+
+        <div class="banner-content">
+
+            <small>THE WICKED FITS COLLECTION</small>
+
+            <h1>
+                FIND YOUR
+                <span>STYLE.</span>
+            </h1>
+
+            <p>Discover premium fashion. Explore our entire streetwear collection.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BREADCRUMB -->
+
+    <div class="container breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-angle-right"></i>
+        <span style="color:#35e65b;">Shop All Products</span>
+    </div>
+
+
+    <!-- SHOP HEADING -->
+
+    <section class="container">
+
+        <div class="shop-heading">
+
+            <span>THE COMPLETE COLLECTION</span>
+
+            <h2>SHOP ALL PRODUCTS</h2>
+
+            <p>From everyday essentials to statement streetwear pieces.</p>
+
+        </div>
+
+
+        <!-- FILTERS AND SEARCH -->
+
+        <div class="shop-tools">
+
+            <div class="filter-buttons">
+
+                <button class="filter-btn active" data-category="all">ALL</button>
+
+                <button class="filter-btn" data-category="men">MEN</button>
+
+                <button class="filter-btn" data-category="women">WOMEN</button>
+
+                <button class="filter-btn" data-category="shoes">SHOES</button>
+
+                <button class="filter-btn" data-category="bags">BAGS</button>
+
+                <button class="filter-btn" data-category="jewelry">JEWELRY</button>
+
+            </div>
+
+
+            <div class="tool-right">
+
+                <form class="shop-search" id="shopSearchForm">
+
+                    <input
+                        type="search"
+                        id="shopSearch"
+                        placeholder="Search products..."
+                        aria-label="Search all products"
+                    >
+
+                    <i class="fas fa-search"></i>
+
+                </form>
+
+                <select class="sort-select" id="sortProducts" aria-label="Sort products">
+
+                    <option value="default">Sort By: Featured</option>
+
+                    <option value="low">Price: Low to High</option>
+
+                    <option value="high">Price: High to Low</option>
+
+                    <option value="az">Name: A to Z</option>
+
+                    <option value="za">Name: Z to A</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="product-count">
+            SHOWING <span id="productCount">0</span> PRODUCTS
+        </div>
+
+
+        <!-- PRODUCT CATALOG -->
+
+        <section class="products-section">
+
+            <div class="product-grid" id="productGrid"></div>
+
+            <div class="no-products" id="noProducts">
+
+                <i class="fas fa-search"></i>
+
+                <h3>NO PRODUCTS FOUND</h3>
+
+                <p>Try another search or select a different category.</p>
+
+                <button id="resetFilters">RESET FILTERS</button>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- PROMOTIONAL BANNER -->
+
+    <section class="container">
+
+        <div class="shop-promo">
+
+            <div>
+
+                <h2>
+                    DRESS <span>DIFFERENT.</span>
+                </h2>
+
+                <p>New drops. Fresh styles. Unmatched street culture.</p>
+
+                <a href="new-arrivals.html" class="promo-btn">
+                    DISCOVER NEW ARRIVALS
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="footer-logo">
+                        WICKED<span> FITS.</span>
+                    </a>
+
+                    <p>
+                        Welcome to WICKED FITS.
+                        Your destination for modern streetwear,
+                        clothing, sneakers, bags and jewelry.
+                        Own your style. Rule your street.
+                    </p>
+
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>QUICK LINKS</h3>
+
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="men.html">Men</a>
+                    <a href="women.html">Women</a>
+                    <a href="new-arrivals.html">New Arrivals</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>CUSTOMER CARE</h3>
+
+                    <a href="account.html">My Account</a>
+                    <a href="shopping-cart.html">Shopping Cart</a>
+                    <a href="checkout.html">Checkout</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="about.html">About Us</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>COLLECTIONS</h3>
+
+                    <a href="shoes.html">Sneakers</a>
+                    <a href="bags.html">Bags</a>
+                    <a href="jewelry.html">Jewelry</a>
+                    <a href="shop.html">Clothing</a>
+                    <a href="new-arrivals.html">Latest Drops</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+                © 2026 WICKED FITS. ALL RIGHTS RESERVED.
+                OWN YOUR STYLE. RULE YOUR STREET.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==========================
+         JAVASCRIPT FUNCTIONALITY
+    =========================== -->
+
+    <script>
+
+        // 1. MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+
+        // 2. PRODUCT DATABASE
+
+        const products = [
+            
+{
+    id: "WF301",
+    name: "Classic Gold Chain",
+    category: "jewelry",
+    description: "A classic chain with a bold streetwear look.",
+    price: 55000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+    label: "BEST SELLER",
+    page: "jewelry.html"
+},
+{
+    id: "WF302",
+    name: "Silver Cuban Chain",
+    category: "jewelry",
+    description: "A bold silver-inspired Cuban chain design.",
+    price: 65000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF303",
+    name: "Premium Link Chain",
+    category: "jewelry",
+    description: "Modern link design for a confident look.",
+    price: 72000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF304",
+    name: "Urban Rope Chain",
+    category: "jewelry",
+    description: "A versatile rope-style fashion chain.",
+    price: 48000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF305",
+    name: "Street Cuban Necklace",
+    category: "jewelry",
+    description: "A statement necklace for street fashion.",
+    price: 85000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+    label: "HOT",
+    page: "jewelry.html"
+},
+{
+    id: "WF306",
+    name: "Minimal Pendant Necklace",
+    category: "jewelry",
+    description: "A simple pendant for a clean finish.",
+    price: 42000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF307",
+    name: "Silver Heart Necklace",
+    category: "jewelry",
+    description: "A stylish heart-inspired necklace.",
+    price: 39000,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF308",
+    name: "Layered Fashion Necklace",
+    category: "jewelry",
+    description: "Layered styling for a standout outfit.",
+    price: 68000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF309",
+    name: "Gold Pendant Necklace",
+    category: "jewelry",
+    description: "A bold gold-tone pendant style.",
+    price: 75000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+    label: "BEST SELLER",
+    page: "jewelry.html"
+},
+{
+    id: "WF310",
+    name: "Classic Silver Bracelet",
+    category: "jewelry",
+    description: "A clean bracelet for everyday styling.",
+    price: 35000,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF311",
+    name: "Gold Link Bracelet",
+    category: "jewelry",
+    description: "A bold link bracelet with a modern finish.",
+    price: 52000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF312",
+    name: "Urban Beaded Bracelet",
+    category: "jewelry",
+    description: "A relaxed accessory for casual outfits.",
+    price: 25000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF313",
+    name: "Double Layer Bracelet",
+    category: "jewelry",
+    description: "A layered bracelet design.",
+    price: 44000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF314",
+    name: "Premium Chain Bracelet",
+    category: "jewelry",
+    description: "A statement chain bracelet.",
+    price: 59000,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+    label: "HOT",
+    page: "jewelry.html"
+},
+{
+    id: "WF315",
+    name: "Minimal Silver Ring",
+    category: "jewelry",
+    description: "A simple ring for a clean style.",
+    price: 28000,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF316",
+    name: "Classic Gold Ring",
+    category: "jewelry",
+    description: "A gold-tone statement ring.",
+    price: 42000,
+    image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80",
+    label: "BEST SELLER",
+    page: "jewelry.html"
+},
+{
+    id: "WF317",
+    name: "Urban Signet Ring",
+    category: "jewelry",
+    description: "A bold signet-inspired design.",
+    price: 50000,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF318",
+    name: "Double Band Ring",
+    category: "jewelry",
+    description: "A modern double-band ring style.",
+    price: 36000,
+    image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF319",
+    name: "Street Fashion Ring",
+    category: "jewelry",
+    description: "A bold accessory for everyday looks.",
+    price: 32000,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+    label: "HOT",
+    page: "jewelry.html"
+},
+{
+    id: "WF320",
+    name: "Classic Hoop Earrings",
+    category: "jewelry",
+    description: "Classic hoops with a modern style.",
+    price: 30000,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF321",
+    name: "Silver Stud Earrings",
+    category: "jewelry",
+    description: "Simple studs for a clean appearance.",
+    price: 22000,
+    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF322",
+    name: "Gold Drop Earrings",
+    category: "jewelry",
+    description: "Elegant drop earrings for standout looks.",
+    price: 38000,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF323",
+    name: "Urban Hoop Set",
+    category: "jewelry",
+    description: "A versatile hoop-inspired earring set.",
+    price: 45000,
+    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80",
+    label: "HOT",
+    page: "jewelry.html"
+},
+{
+    id: "WF324",
+    name: "Minimal Pearl Earrings",
+    category: "jewelry",
+    description: "A minimal design for a refined finish.",
+    price: 34000,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF325",
+    name: "Classic Urban Watch",
+    category: "jewelry",
+    description: "A stylish watch for everyday wear.",
+    price: 95000,
+    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80",
+    label: "BEST SELLER",
+    page: "jewelry.html"
+},
+{
+    id: "WF326",
+    name: "Black Street Watch",
+    category: "jewelry",
+    description: "A bold black watch design.",
+    price: 115000,
+    image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF327",
+    name: "Silver Classic Watch",
+    category: "jewelry",
+    description: "A clean silver-inspired timepiece.",
+    price: 125000,
+    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF328",
+    name: "Minimal Fashion Watch",
+    category: "jewelry",
+    description: "Minimal styling for everyday outfits.",
+    price: 89000,
+    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF329",
+    name: "Premium Gold Watch",
+    category: "jewelry",
+    description: "A statement watch with gold-tone styling.",
+    price: 145000,
+    image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+    label: "LUXURY",
+    page: "jewelry.html"
+},
+{
+    id: "WF330",
+    name: "Fashion Pendant Set",
+    category: "jewelry",
+    description: "A matching pendant-inspired jewelry set.",
+    price: 62000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+    label: "NEW",
+    page: "jewelry.html"
+},
+{
+    id: "WF331",
+    name: "Street Layer Chain Set",
+    category: "jewelry",
+    description: "Layered chain styling for bold outfits.",
+    price: 78000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+    label: "HOT",
+    page: "jewelry.html"
+},
+{
+    id: "WF332",
+    name: "Premium Charm Bracelet",
+    category: "jewelry",
+    description: "A charm-inspired bracelet design.",
+    price: 47000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+    label: "POPULAR",
+    page: "jewelry.html"
+},
+{
+    id: "WF333",
+    name: "Fashion Stack Rings",
+    category: "jewelry",
+    description: "A set of rings for creative styling.",
+    price: 54000,
+    image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80",
+    label: "TRENDING",
+    page: "jewelry.html"
+},
+{
+    id: "WF334",
+    name: "Urban Jewelry Combo",
+    category: "jewelry",
+    description: "A coordinated collection of accessories.",
+    price: 99000,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+    label: "SPECIAL",
+    page: "jewelry.html"
+},
+{
+    id: "WF335",
+    name: "Premium Statement Necklace",
+    category: "jewelry",
+    description: "A statement necklace for standout style.",
+    price: 88000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+    label: "LUXURY",
+    page: "jewelry.html"
+},
+
+
+            {
+                id: "WF001",
+                name: "Premium Oversized Hoodie",
+                category: "men",
+                description: "Comfortable urban oversized hoodie for everyday streetwear.",
+                price: 85000,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+                label: "BEST SELLER",
+                page: "men.html"
+            },
+
+            {
+                id: "WF002",
+                name: "Urban Street Sneakers",
+                category: "shoes",
+                description: "Modern street sneakers with a bold everyday look.",
+                price: 150000,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+                label: "TRENDING",
+                page: "shoes.html"
+            },
+
+            {
+                id: "WF003",
+                name: "Premium Fashion Bag",
+                category: "bags",
+                description: "Stylish bag for everyday fashion and convenience.",
+                price: 95000,
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+                label: "NEW",
+                page: "bags.html"
+            },
+
+            {
+                id: "WF004",
+                name: "Urban Fashion Jewelry",
+                category: "jewelry",
+                description: "A stylish jewelry piece to complete your outfit.",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR",
+                page: "jewelry.html"
+            },
+
+            {
+                id: "WF005",
+                name: "Classic Street T-Shirt",
+                category: "men",
+                description: "Classic casual streetwear T-shirt.",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+                label: "HOT",
+                page: "men.html"
+            },
+
+            {
+                id: "WF006",
+                name: "Women's Urban Outfit",
+                category: "women",
+                description: "Modern fashion outfit with a stylish urban look.",
+                price: 110000,
+                image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80",
+                label: "NEW",
+                page: "women.html"
+            },
+
+            {
+                id: "WF007",
+                name: "Classic White Sneakers",
+                category: "shoes",
+                description: "Clean and versatile sneakers for everyday styling.",
+                price: 135000,
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR",
+                page: "shoes.html"
+            },
+
+            {
+                id: "WF008",
+                name: "Urban Backpack",
+                category: "bags",
+                description: "Everyday backpack for travel, school and streetwear.",
+                price: 75000,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+                label: "TRENDING",
+                page: "bags.html"
+            },
+
+            {
+                id: "WF009",
+                name: "Fashion Gold Chain",
+                category: "jewelry",
+                description: "A bold chain to complete your streetwear look.",
+                price: 55000,
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+                label: "NEW",
+                page: "jewelry.html"
+            },
+
+            {
+                id: "WF010",
+                name: "Women's Fashion Jacket",
+                category: "women",
+                description: "Stylish jacket for modern everyday fashion.",
+                price: 125000,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80",
+                label: "FEATURED",
+                page: "women.html"
+            },
+
+            {
+                id: "WF011",
+                name: "Street Cargo Pants",
+                category: "men",
+                description: "Relaxed cargo pants for urban street fashion.",
+                price: 90000,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                label: "HOT",
+                page: "men.html"
+            },
+
+            {
+                id: "WF012",
+                name: "Urban Running Sneakers",
+                category: "shoes",
+                description: "Sport-inspired footwear for everyday street style.",
+                price: 165000,
+                image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80",
+                label: "NEW",
+                page: "shoes.html"
+            }
+
+        ];
+
+
+        // 3. ELEMENT REFERENCES
+
+        const productGrid = document.getElementById("productGrid");
+
+        const productCount = document.getElementById("productCount");
+
+        const noProducts = document.getElementById("noProducts");
+
+        const shopSearch = document.getElementById("shopSearch");
+
+        const sortProducts = document.getElementById("sortProducts");
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+
+
+        // 4. FORMAT UGX PRICES
+
+        function formatPrice(price) {
+
+            return "UGX " + Number(price).toLocaleString("en-US");
+
+        }
+
+
+        // 5. RENDER PRODUCTS
+
+        function displayProducts(list) {
+
+            productGrid.innerHTML = "";
+
+            productCount.textContent = list.length;
+
+            noProducts.style.display =
+                list.length === 0 ? "block" : "none";
+
+            list.forEach(product => {
+
+                const card = document.createElement("article");
+
+                card.className = "product-card";
+
+                card.innerHTML = `
+
+                    <div class="product-image">
+
+                        <span class="product-label">
+                            ${product.label}
+                        </span>
+
+                        <a href="${product.page}" aria-label="View ${product.name}">
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}"
+                                loading="lazy"
+                            >
+                        </a>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            ${product.category}
+                        </span>
+
+                        <h3>${product.name}</h3>
+
+                        <p class="product-price">
+                            ${formatPrice(product.price)}
+                        </p>
+
+                        <div class="product-actions">
+
+                            <button
+                                class="add-cart"
+                                data-id="${product.id}"
+                            >
+                                <i class="fas fa-shopping-bag"></i>
+                                ADD TO CART
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                productGrid.appendChild(card);
+
+            });
+
+            attachCartButtons();
+
+        }
+
+
+        // 6. FILTER PRODUCTS
+
+        let activeCategory = "all";
+
+        let searchTerm = "";
+
+        function filterProducts() {
+
+            let filtered = products.filter(product => {
+
+                const matchesCategory =
+                    activeCategory === "all" ||
+                    product.category === activeCategory;
+
+                const searchableText = [
+
+                    product.name,
+                    product.category,
+                    product.description
+
+                ].join(" ").toLowerCase();
+
+                const matchesSearch =
+                    searchableText.includes(searchTerm);
+
+                return matchesCategory && matchesSearch;
+
+            });
+
+
+            // SORT PRODUCTS
+
+            const sortValue = sortProducts.value;
+
+            if (sortValue === "low") {
+
+                filtered.sort((a, b) => a.price - b.price);
+
+            }
+
+            else if (sortValue === "high") {
+
+                filtered.sort((a, b) => b.price - a.price);
+
+            }
+
+            else if (sortValue === "az") {
+
+                filtered.sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                );
+
+            }
+
+            else if (sortValue === "za") {
+
+                filtered.sort((a, b) =>
+                    b.name.localeCompare(a.name)
+                );
+
+            }
+
+            displayProducts(filtered);
+
+        }
+
+
+        // 7. CATEGORY BUTTONS
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                filterButtons.forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+                this.classList.add("active");
+
+                activeCategory = this.dataset.category;
+
+                filterProducts();
+
+            });
+
+        });
+
+
+        // 8. LIVE PRODUCT SEARCH
+
+        shopSearch.addEventListener("input", function() {
+
+            searchTerm = this.value.trim().toLowerCase();
+
+            filterProducts();
+
+        });
+
+
+        // 9. SEARCH FORM SUBMISSION
+
+        document.getElementById("shopSearchForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                shopSearch.focus();
+
+                filterProducts();
+
+            });
+
+
+        // 10. SORT PRODUCTS
+
+        sortProducts.addEventListener("change", filterProducts);
+
+
+        // 11. RESET FILTERS
+
+        document.getElementById("resetFilters")
+            .addEventListener("click", function() {
+
+                activeCategory = "all";
+
+                searchTerm = "";
+
+                shopSearch.value = "";
+
+                sortProducts.value = "default";
+
+                filterButtons.forEach(button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.category === "all"
+                    );
+
+                });
+
+                filterProducts();
+
+            });
+
+
+        // 12. CONNECT HOMEPAGE SEARCH
+
+        const urlParameters = new URLSearchParams(
+            window.location.search
+        );
+
+        const homepageQuery = urlParameters.get("q");
+
+        if (homepageQuery) {
+
+            shopSearch.value = homepageQuery;
+
+            searchTerm = homepageQuery.trim().toLowerCase();
+
+        }
+
+
+        // 13. SHARED SHOPPING CART
+
+        const CART_KEY = "wickedFitsCart";
+
+        function getCart() {
+
+            try {
+
+                const cart = JSON.parse(
+                    localStorage.getItem(CART_KEY) || "[]"
+                );
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const total = cart.reduce((sum, item) => {
+
+                return sum + Number(item.quantity || 0);
+
+            }, 0);
+
+            document.getElementById("cartCount").textContent = total;
+
+        }
+
+
+        // 14. ADD PRODUCTS TO CART
+
+        function attachCartButtons() {
+
+            document.querySelectorAll(".add-cart").forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    const productId = this.dataset.id;
+
+                    const product = products.find(item =>
+                        item.id === productId
+                    );
+
+                    if (!product) return;
+
+                    const cart = getCart();
+
+                    const existingProduct = cart.find(item =>
+                        item.id === product.id
+                    );
+
+                    if (existingProduct) {
+
+                        existingProduct.quantity++;
+
+                    } else {
+
+                        cart.push({
+
+                            id: product.id,
+
+                            name: product.name,
+
+                            price: product.price,
+
+                            image: product.image,
+
+                            quantity: 1
+
+                        });
+
+                    }
+
+                    localStorage.setItem(
+                        CART_KEY,
+                        JSON.stringify(cart)
+                    );
+
+                    updateCartCount();
+
+                    this.innerHTML = '<i class="fas fa-check"></i> ADDED';
+
+                    this.classList.add("added");
+
+                    setTimeout(() => {
+
+                        this.innerHTML =
+                            '<i class="fas fa-shopping-bag"></i> ADD TO CART';
+
+                        this.classList.remove("added");
+
+                    }, 1400);
+
+                });
+
+            });
+
+        }
+
+
+        // 15. INITIALIZE PAGE
+
+        filterProducts();
+
+        updateCartCount();
+
+
+    </script>
+
+</body>
+</html>

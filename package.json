@@ -1,0 +1,13 @@
+
+
+{
+  "name": "wicked-fits-backend",
+  "version": "1.0.0",
+  "description": "WICKED FITS ecommerce backend",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  }
+}

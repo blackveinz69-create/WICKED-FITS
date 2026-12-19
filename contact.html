@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | WICKED FITS</title>
+    <meta name="description" content="Contact WICKED FITS through WhatsApp or email. We are ready to help you find your style.">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+            --dark-gray: #151515;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 18px 7%;
+            background: rgba(8, 8, 8, 0.96);
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--green);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 350px;
+            padding: 90px 7%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.88)),
+                url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85');
+
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero small {
+            color: var(--green);
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(45px, 8vw, 85px);
+            margin: 15px 0;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: #ddd;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-section {
+            padding: 80px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: var(--green);
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .section-heading h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            margin-top: 10px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: var(--dark-gray);
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .contact-item .icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 10px;
+            background: #202020;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            font-size: 23px;
+        }
+
+        .contact-item h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: var(--gray);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item a:hover {
+            color: var(--green);
+        }
+
+        /* CONTACT BUTTONS */
+
+        .contact-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .contact-btn {
+            padding: 15px 12px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: #000;
+        }
+
+        .email-btn {
+            background: var(--green);
+            color: #000;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            opacity: .85;
+        }
+
+        /* FORM */
+
+        .contact-form p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #090909;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 5px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--green);
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--green);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* BANNER */
+
+        .contact-banner {
+            margin: 0 7% 80px;
+            padding: 55px 25px;
+            background: var(--green);
+            color: #000;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-banner h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 35px;
+        }
+
+        .contact-banner p {
+            margin: 12px 0 25px;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background: #000;
+            color: white;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .banner-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 55px 7% 20px;
+            background: #050505;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-about p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+            max-width: 400px;
+        }
+
+        .footer-column h4 {
+            color: var(--green);
+            margin-bottom: 18px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .footer-column a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--gray);
+            border-top: 1px solid #222;
+            margin-top: 35px;
+            padding-top: 20px;
+            font-size: 12px;
+        }
+
+        /* WHATSAPP FLOATING BUTTON */
+
+        .floating-whatsapp {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 30px;
+            z-index: 999;
+            box-shadow: 0 0 20px rgba(37,211,102,.35);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+        }
+
+        @media(max-width: 750px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #080808;
+                border-top: 1px solid #222;
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 7%;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 14px;
+                padding: 5px 0;
+            }
+
+            .contact-section {
+                padding: 60px 5%;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-banner {
+                margin: 0 5% 60px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .contact-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <a href="index.html" class="logo">
+            WICKED <span>FITS</span>
+        </a>
+
+        <div class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav id="navbar">
+            <a href="index.html">HOME</a>
+            <a href="shop.html">SHOP</a>
+            <a href="men.html">MEN</a>
+            <a href="women.html">WOMEN</a>
+            <a href="shoes.html">SHOES</a>
+            <a href="bags.html">BAGS</a>
+            <a href="jewelry.html">JEWELRY</a>
+            <a href="new-arrivals.html">NEW ARRIVALS</a>
+            <a href="shopping-cart.html">CART</a>
+            <a href="contact.html" class="active">CONTACT</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <small>WE ARE HERE FOR YOU</small>
+
+        <h1>CONTACT <span>US</span></h1>
+
+        <p>
+            Have a question about our products, orders or deliveries?
+            Get in touch with the WICKED FITS team.
+            We would love to hear from you.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <div class="section-heading reveal">
+            <small>LET'S TALK</small>
+            <h2>GET IN TOUCH</h2>
+            <p>Choose your preferred way to contact WICKED FITS.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="contact-info reveal">
+
+                <h3>CONTACT INFORMATION</h3>
+
+                <p>
+                    Our team is ready to assist you with product
+                    enquiries, orders, payments and customer support.
+                </p>
+
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+
+                    <div>
+                        <h4>WHATSAPP</h4>
+                        <a href="https://wa.me/256753244436"
+                           target="_blank" rel="noopener noreferrer">
+                            +256 753 244 436
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <h4>EMAIL ADDRESS</h4>
+                        <a href="mailto:wickedfits@gmail.com">
+                            wickedfits@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <div>
+                        <h4>CUSTOMER SUPPORT</h4>
+                        <p>Product enquiries and order assistance</p>
+                    </div>
+                </div>
+
+                <!-- DIRECT CONTACT BUTTONS -->
+                <div class="contact-buttons">
+
+                    <a href="https://wa.me/256753244436?text=Hello%20WICKED%20FITS%2C%20I%20need%20some%20assistance."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="contact-btn whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        CHAT ON WHATSAPP
+                    </a>
+
+                    <a href="mailto:wickedfits@gmail.com?subject=WICKED%20FITS%20Enquiry"
+                       class="contact-btn email-btn">
+                        <i class="fas fa-envelope"></i>
+                        SEND EMAIL
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+            <div class="contact-form reveal">
+
+                <h3>SEND US A MESSAGE</h3>
+
+                <p>
+                    Complete the form below and choose whether
+                    to send your message through WhatsApp or Email.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <label for="name">Your Full Name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" required>
+                            <option value="">Choose a subject</option>
+                            <option>Product Enquiry</option>
+                            <option>Order Information</option>
+                            <option>Payment Enquiry</option>
+                            <option>Delivery Information</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message"
+                                  placeholder="Write your message here..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="channel">Send Message Through</label>
+                        <select id="channel" required>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        SEND MESSAGE
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT BANNER -->
+    <section class="contact-banner reveal">
+
+        <h2>YOUR STYLE. YOUR RULES.</h2>
+
+        <p>
+            Need help finding your next favourite outfit?
+            Talk to the WICKED FITS team today.
+        </p>
+
+        <a href="https://wa.me/256753244436"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="banner-btn">
+            CHAT WITH US
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+                <a href="index.html" class="logo">
+                    WICKED <span>FITS</span>
+                </a>
+
+                <p>
+                    WICKED FITS is your streetwear destination.
+                    Discover clothing, sneakers, bags and jewelry.
+                    Own your style. Make your statement.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>QUICK LINKS</h4>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="men.html">Men</a>
+                <a href="women.html">Women</a>
+                <a href="shoes.html">Shoes</a>
+                <a href="bags.html">Bags</a>
+                <a href="jewelry.html">Jewelry</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>CUSTOMER SERVICE</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="shopping-cart.html">Shopping Cart</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="about.html">About Us</a>
+                <a href="mailto:wickedfits@gmail.com">Email Support</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="year"></span> WICKED FITS.
+                ALL RIGHTS RESERVED.
+            </p>
+        </div>
+
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/256753244436?text=Hello%20WICKED%20FITS"
+       class="floating-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with WICKED FITS on WhatsApp">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE MENU
+        const menuBtn = document.getElementById("menuBtn");
+        const navbar = document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", function() {
+            navbar.classList.toggle("active");
+
+            const icon = menuBtn.querySelector("i");
+
+            if (navbar.classList.contains("active")) {
+                icon.classList.replace("fa-bars", "fa-times");
+            } else {
+                icon.classList.replace("fa-times", "fa-bars");
+            }
+        });
+
+        // CONTACT FORM
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const subject = document.getElementById("subject").value;
+            const message = document.getElementById("message").value.trim();
+            const channel = document.getElementById("channel").value;
+
+            if (!name || !email || !subject || !message) {
+                alert("Please complete all the required fields.");
+                return;
+            }
+
+            const fullMessage =
+                "Hello WICKED FITS!\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Subject: " + subject + "\n\n" +
+                "Message: " + message;
+
+            if (channel === "whatsapp") {
+
+                const whatsappURL =
+                    "https://wa.me/256753244436?text=" +
+                    encodeURIComponent(fullMessage);
+
+                window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+            } else {
+
+                const emailURL =
+                    "mailto:wickedfits@gmail.com" +
+                    "?subject=" + encodeURIComponent(subject) +
+                    "&body=" + encodeURIComponent(fullMessage);
+
+                window.location.href = emailURL;
+
+            }
+
+        });
+
+        // FOOTER YEAR
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // SCROLL REVEAL ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+    </script>
+
+</body>
+</html>

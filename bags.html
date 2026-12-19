@@ -1,0 +1,1663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WICKED FITS | Bags Collection</title>
+    <meta name="description" content="Shop premium streetwear bags, backpacks, handbags and crossbody bags at WICKED FITS.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --white: #ffffff;
+            --gray: #a5a5a5;
+            --dark: #151515;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            background: var(--green);
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8,8,8,.97);
+            border-bottom: 1px solid #242424;
+            backdrop-filter: blur(15px);
+        }
+
+        .navbar {
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-icons a {
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .nav-icons a:hover {
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 23px;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            position: relative;
+            width: 220px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #151515;
+            border: 1px solid #444;
+            border-radius: 30px;
+            padding: 9px 13px;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            color: white;
+            border: none;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--green);
+            font-size: 15px;
+        }
+
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            width: 280px;
+            max-height: 300px;
+            overflow-y: auto;
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px #000;
+            z-index: 1200;
+        }
+
+        .search-results.show {
+            display: block;
+        }
+
+        .search-results a {
+            display: block;
+            padding: 12px;
+            border-bottom: 1px solid #303030;
+            font-size: 12px;
+        }
+
+        .search-results a:hover {
+            background: #252525;
+            color: var(--green);
+        }
+
+        .search-results small {
+            display: block;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .no-results {
+            padding: 15px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55), rgba(0,0,0,.2)),
+                url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1800&q=85') center/cover;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            margin-left: 9%;
+            max-width: 650px;
+            animation: slideUp 1s ease both;
+        }
+
+        .banner-content span {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 5px;
+        }
+
+        .banner-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(60px, 9vw, 100px);
+            line-height: 1;
+            text-transform: uppercase;
+            margin: 20px 0;
+        }
+
+        .banner-content h1 strong {
+            color: var(--green);
+        }
+
+        .banner-content p {
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 480px;
+            margin-bottom: 25px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            background: var(--green);
+            color: #000;
+            border: 1px solid var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--green);
+            transform: translateY(-4px);
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            padding: 22px 0;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--green);
+        }
+
+        .breadcrumb span {
+            color: var(--green);
+            margin: 0 8px;
+        }
+
+        /* COLLECTION INTRO */
+
+        .collection-intro {
+            text-align: center;
+            padding: 45px 0;
+        }
+
+        .collection-intro span {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .collection-intro h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(35px, 5vw, 50px);
+            margin: 12px 0;
+        }
+
+        .collection-intro p {
+            color: var(--gray);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FILTER AND SORT */
+
+        .shop-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 25px 0;
+            border-top: 1px solid #252525;
+            border-bottom: 1px solid #252525;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            border: 1px solid #444;
+            background: transparent;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--green);
+            color: #000;
+            border-color: var(--green);
+        }
+
+        .sort-select {
+            background: #151515;
+            color: white;
+            border: 1px solid #444;
+            padding: 10px 12px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        /* PRODUCT SECTION */
+
+        .products-section {
+            padding: 40px 0 100px;
+        }
+
+        .product-count {
+            color: #999;
+            font-size: 11px;
+            margin-bottom: 25px;
+        }
+
+        .product-count strong {
+            color: var(--green);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            background: #171717;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .product-image {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            padding: 6px 10px;
+            background: var(--green);
+            color: #000;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-info small {
+            color: var(--green);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .price {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .product-actions button {
+            width: 100%;
+            padding: 11px 5px;
+            background: var(--green);
+            color: #000;
+            border: none;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .product-actions button:hover {
+            background: white;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            padding: 70px 20px;
+            color: #aaa;
+        }
+
+        .no-products i {
+            color: var(--green);
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* PROMOTIONAL STRIP */
+
+        .promo-strip {
+            margin: 30px 0 80px;
+            padding: 55px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.8)),
+                url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1500&q=80') center/cover;
+        }
+
+        .promo-strip h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .promo-strip h2 span {
+            color: var(--green);
+        }
+
+        .promo-strip p {
+            color: #ddd;
+            font-size: 12px;
+            margin: 12px 0 22px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #050505;
+            border-top: 1px solid #252525;
+            padding: 65px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-about p {
+            max-width: 300px;
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 18px;
+        }
+
+        .footer-column h3 {
+            color: var(--green);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #999;
+            font-size: 11px;
+            margin-bottom: 13px;
+            transition: .3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--green);
+            padding-left: 5px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #444;
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--green);
+            color: #000;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #777;
+            font-size: 10px;
+            border-top: 1px solid #252525;
+            padding-top: 22px;
+            margin-top: 45px;
+        }
+
+        /* SCROLL ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1150px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: nowrap;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: #101010;
+                flex-direction: column;
+                align-items: flex-start;
+                border-top: 1px solid #333;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .search-area {
+                width: 190px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .navbar {
+                min-height: 70px;
+                gap: 10px;
+            }
+
+            .search-area {
+                position: absolute;
+                top: 78px;
+                left: 5%;
+                width: 90%;
+            }
+
+            header {
+                padding-bottom: 48px;
+            }
+
+            .nav-icons {
+                gap: 13px;
+            }
+
+            .page-banner {
+                min-height: 390px;
+                background-position: 60% center;
+            }
+
+            .banner-content {
+                margin: 0 7%;
+            }
+
+            .banner-content h1 {
+                font-size: 62px;
+            }
+
+            .banner-content p {
+                font-size: 11px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product-image {
+                height: 190px;
+            }
+
+            .product-info {
+                padding: 11px;
+            }
+
+            .product-info h3 {
+                font-size: 11px;
+            }
+
+            .price {
+                font-size: 12px;
+            }
+
+            .shop-controls {
+                align-items: flex-start;
+            }
+
+            .filter-buttons {
+                width: 100%;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 15px;
+            }
+
+            .search-results {
+                width: 100%;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP PROMOTION BAR -->
+    <div class="top-bar">
+        FREE STYLE. FREE EXPRESSION. WICKED FITS.
+    </div>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                WICKED<span> FITS.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="shoes.html">Shoes</a></li>
+                <li><a href="bags.html" class="active">Bags</a></li>
+                <li><a href="jewelry.html">Jewelry</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+            </ul>
+
+            <!-- SAME SEARCH SYSTEM AS INDEX.HTML -->
+            <div class="search-area">
+
+                <form class="search-box" id="searchForm">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search streetwear..."
+                        autocomplete="off"
+                        aria-label="Search products"
+                    >
+
+                    <button type="submit" aria-label="Submit search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+
+                <div class="search-results" id="searchResults"></div>
+
+            </div>
+
+            <div class="nav-icons">
+
+                <a href="account.html" aria-label="My account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="shopping-cart.html" class="cart-icon" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="page-banner">
+
+        <div class="banner-content">
+            <span>COMPLETE YOUR LOOK</span>
+
+            <h1>
+                STREET<br>
+                <strong>BAGS.</strong>
+            </h1>
+
+            <p>
+                Carry your style everywhere.
+                Discover premium backpacks, handbags,
+                crossbody bags and everyday streetwear essentials.
+            </p>
+
+            <a href="#bagsCollection" class="btn">
+                SHOP BAGS <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+
+    </section>
+
+    <!-- BREADCRUMB -->
+    <div class="container breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        Bags
+    </div>
+
+    <!-- COLLECTION INTRO -->
+    <section class="collection-intro container reveal">
+        <span>WICKED FITS COLLECTION</span>
+        <h2>THE BAG COLLECTION</h2>
+        <p>
+            Style meets function. Find the perfect bag for every occasion.
+        </p>
+    </section>
+
+    <!-- BAG COLLECTION -->
+    <section class="products-section container" id="bagsCollection">
+
+        <div class="shop-controls">
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">ALL BAGS</button>
+                <button class="filter-btn" data-filter="backpacks">BACKPACKS</button>
+                <button class="filter-btn" data-filter="handbags">HANDBAGS</button>
+                <button class="filter-btn" data-filter="crossbody">CROSSBODY</button>
+                <button class="filter-btn" data-filter="travel">TRAVEL BAGS</button>
+            </div>
+
+            <select class="sort-select" id="sortSelect" aria-label="Sort bags">
+                <option value="featured">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <p class="product-count" id="productCount"></p>
+
+        <div class="product-grid" id="productGrid">
+
+            <!-- Products are generated by JavaScript -->
+
+        </div>
+
+        <div class="no-products" id="noProducts">
+            <i class="fas fa-bag-shopping"></i>
+            <h3>No bags found</h3>
+            <p>Try another category or search for something else.</p>
+        </div>
+
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="promo-strip reveal">
+        <h2>CARRY YOUR <span>IDENTITY.</span></h2>
+        <p>Make every detail count. Complete your streetwear look.</p>
+        <a href="shop.html" class="btn">
+            EXPLORE ALL PRODUCTS <i class="fas fa-arrow-right"></i>
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <a href="index.html" class="logo">
+                        WICKED<span> FITS.</span>
+                    </a>
+
+                    <p>
+                        Your destination for modern streetwear,
+                        premium clothing, sneakers, bags and jewelry.
+                        Own your style. Rule your street.
+                    </p>
+
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>QUICK LINKS</h3>
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="men.html">Men</a>
+                    <a href="women.html">Women</a>
+                    <a href="new-arrivals.html">New Arrivals</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>CUSTOMER CARE</h3>
+                    <a href="account.html">My Account</a>
+                    <a href="shopping-cart.html">Shopping Cart</a>
+                    <a href="checkout.html">Checkout</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="about.html">About Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>COLLECTIONS</h3>
+                    <a href="shoes.html">Sneakers</a>
+                    <a href="bags.html">Bags</a>
+                    <a href="jewelry.html">Jewelry</a>
+                    <a href="shop.html">Clothing</a>
+                    <a href="new-arrivals.html">Latest Drops</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 WICKED FITS. ALL RIGHTS RESERVED.
+                OWN YOUR STYLE. RULE YOUR STREET.
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+
+        // =====================================
+        // 1. MOBILE NAVIGATION
+        // =====================================
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+
+        // =====================================
+        // 2. COMPLETE WEBSITE SEARCH DATABASE
+        // =====================================
+
+        // Keep these product names and destinations
+        // consistent with the other WICKED FITS pages.
+
+        const searchDatabase = [
+
+            {
+                name: "Premium Oversized Hoodie",
+                category: "Men Clothing",
+                page: "men.html"
+            },
+            {
+                name: "Urban Street Sneakers",
+                category: "Shoes",
+                page: "shoes.html"
+            },
+            {
+                name: "Premium Fashion Bag",
+                category: "Bags",
+                page: "bags.html"
+            },
+            {
+                name: "Urban Fashion Jewelry",
+                category: "Jewelry",
+                page: "jewelry.html"
+            },
+            {
+                name: "Women's Streetwear",
+                category: "Women Clothing",
+                page: "women.html"
+            },
+            {
+                name: "Streetwear T-Shirts",
+                category: "Clothing",
+                page: "shop.html"
+            },
+            {
+                name: "Cargo Pants",
+                category: "Men Clothing",
+                page: "men.html"
+            },
+            {
+                name: "New Arrivals",
+                category: "Latest Collections",
+                page: "new-arrivals.html"
+            },
+            {
+                name: "Fashion Chains",
+                category: "Jewelry",
+                page: "jewelry.html"
+            },
+            {
+                name: "Backpacks",
+                category: "Bags",
+                page: "bags.html"
+            },
+            {
+                name: "Classic Urban Backpack",
+                category: "Backpacks",
+                page: "bags.html"
+            },
+            {
+                name: "Premium Leather Handbag",
+                category: "Handbags",
+                page: "bags.html"
+            },
+            {
+                name: "Street Crossbody Bag",
+                category: "Crossbody Bags",
+                page: "bags.html"
+            },
+            {
+                name: "Travel Duffel Bag",
+                category: "Travel Bags",
+                page: "bags.html"
+            }
+
+        ];
+
+
+        // =====================================
+        // 3. LIVE SEARCH SUGGESTIONS
+        // =====================================
+
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+
+        searchInput.addEventListener("input", function () {
+
+            const query = this.value.trim().toLowerCase();
+
+            searchResults.innerHTML = "";
+
+            if (!query) {
+                searchResults.classList.remove("show");
+                return;
+            }
+
+            const matches = searchDatabase.filter(product => {
+
+                return (
+                    product.name.toLowerCase().includes(query) ||
+                    product.category.toLowerCase().includes(query)
+                );
+
+            });
+
+            if (matches.length === 0) {
+
+                const message = document.createElement("div");
+                message.className = "no-results";
+                message.textContent = "No matching products found.";
+
+                searchResults.appendChild(message);
+
+            } else {
+
+                matches.forEach(product => {
+
+                    const link = document.createElement("a");
+                    link.href = product.page;
+
+                    const title = document.createElement("strong");
+                    title.textContent = product.name;
+
+                    const category = document.createElement("small");
+                    category.textContent = product.category;
+
+                    link.append(title, category);
+
+                    searchResults.appendChild(link);
+
+                });
+
+            }
+
+            searchResults.classList.add("show");
+
+        });
+
+
+        // =====================================
+        // 4. SEARCH SUBMISSION
+        // =====================================
+
+        document.getElementById("searchForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const query = searchInput.value.trim();
+
+            if (!query) {
+                searchInput.focus();
+                return;
+            }
+
+            // Sends the search term to shop.html.
+            // shop.html must read the q parameter
+            // and filter its product collection.
+
+            window.location.href =
+                "shop.html?q=" + encodeURIComponent(query);
+
+        });
+
+
+        // CLOSE SEARCH WHEN CLICKING OUTSIDE
+
+        document.addEventListener("click", function (event) {
+
+            if (!event.target.closest(".search-area")) {
+                searchResults.classList.remove("show");
+            }
+
+        });
+
+
+        // =====================================
+        // 5. BAG PRODUCT DATABASE
+        // =====================================
+
+        const bagProducts = [
+
+            {
+                id: "WF301",
+                name: "Classic Urban Backpack",
+                category: "backpacks",
+                description: "Everyday streetwear backpack",
+                price: 75000,
+                label: "BEST SELLER",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF302",
+                name: "Premium Fashion Handbag",
+                category: "handbags",
+                description: "Modern premium handbag",
+                price: 95000,
+                label: "TRENDING",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF303",
+                name: "Urban Crossbody Bag",
+                category: "crossbody",
+                description: "Compact everyday crossbody",
+                price: 65000,
+                label: "NEW",
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF304",
+                name: "Streetwear Travel Bag",
+                category: "travel",
+                description: "Spacious travel companion",
+                price: 110000,
+                label: "POPULAR",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF305",
+                name: "Minimalist Black Backpack",
+                category: "backpacks",
+                description: "Clean minimalist design",
+                price: 85000,
+                label: "HOT",
+                image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF306",
+                name: "Luxury Everyday Handbag",
+                category: "handbags",
+                description: "Elegant everyday handbag",
+                price: 125000,
+                label: "PREMIUM",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF307",
+                name: "Urban Sling Crossbody",
+                category: "crossbody",
+                description: "Street-ready sling bag",
+                price: 55000,
+                label: "NEW",
+                image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF308",
+                name: "Premium Travel Duffel",
+                category: "travel",
+                description: "Large travel duffel bag",
+                price: 135000,
+                label: "LIMITED",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF309",
+                name: "Everyday Mini Backpack",
+                category: "backpacks",
+                description: "Compact casual backpack",
+                price: 60000,
+                label: "POPULAR",
+                image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF310",
+                name: "Classic Women's Shoulder Bag",
+                category: "handbags",
+                description: "Stylish shoulder bag",
+                price: 90000,
+                label: "TRENDING",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF311",
+                name: "Street Utility Crossbody",
+                category: "crossbody",
+                description: "Functional streetwear bag",
+                price: 70000,
+                label: "NEW",
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85"
+            },
+
+            {
+                id: "WF312",
+                name: "Weekend Travel Backpack",
+                category: "travel",
+                description: "Spacious weekend bag",
+                price: 120000,
+                label: "PREMIUM",
+                image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=700&q=85"
+            }
+
+        ];
+
+
+        // =====================================
+        // 6. DISPLAY PRODUCTS
+        // =====================================
+
+        const productGrid = document.getElementById("productGrid");
+        const productCount = document.getElementById("productCount");
+        const noProducts = document.getElementById("noProducts");
+
+        let activeFilter = "all";
+        let currentProducts = [...bagProducts];
+
+        function formatPrice(price) {
+
+            return "UGX " + Number(price).toLocaleString("en-UG");
+
+        }
+
+
+        function displayProducts(products) {
+
+            productGrid.innerHTML = "";
+
+            productCount.innerHTML =
+                "Showing <strong>" + products.length + "</strong> bags";
+
+            if (products.length === 0) {
+
+                noProducts.style.display = "block";
+                return;
+
+            }
+
+            noProducts.style.display = "none";
+
+            products.forEach(product => {
+
+                const card = document.createElement("div");
+                card.className = "product-card";
+
+                const imageBox = document.createElement("div");
+                imageBox.className = "product-image";
+
+                const label = document.createElement("span");
+                label.className = "product-label";
+                label.textContent = product.label;
+
+                const image = document.createElement("img");
+                image.src = product.image;
+                image.alt = product.name;
+                image.loading = "lazy";
+
+                const info = document.createElement("div");
+                info.className = "product-info";
+
+                const category = document.createElement("small");
+                category.textContent = product.category.replace("-", " ");
+
+                const name = document.createElement("h3");
+                name.textContent = product.name;
+
+                const description = document.createElement("p");
+                description.textContent = product.description;
+                description.style.cssText =
+                    "font-size:10px;color:#999;margin-bottom:8px;";
+
+                const price = document.createElement("div");
+                price.className = "price";
+                price.textContent = formatPrice(product.price);
+
+                const actions = document.createElement("div");
+                actions.className = "product-actions";
+
+                const addButton = document.createElement("button");
+                addButton.className = "add-cart";
+                addButton.textContent = "ADD TO CART";
+
+                addButton.addEventListener("click", function () {
+
+                    addToCart(product, addButton);
+
+                });
+
+                imageBox.append(label, image);
+                actions.appendChild(addButton);
+                info.append(category, name, description, price, actions);
+                card.append(imageBox, info);
+
+                productGrid.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // 7. FILTER PRODUCTS
+        // =====================================
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                activeFilter = this.dataset.filter;
+
+                applyFilters();
+
+            });
+
+        });
+
+
+        // =====================================
+        // 8. SORT PRODUCTS
+        // =====================================
+
+        const sortSelect = document.getElementById("sortSelect");
+
+        sortSelect.addEventListener("change", applyFilters);
+
+
+        function applyFilters() {
+
+            let filtered = [...bagProducts];
+
+            if (activeFilter !== "all") {
+
+                filtered = filtered.filter(product => {
+                    return product.category === activeFilter;
+                });
+
+            }
+
+            const sortValue = sortSelect.value;
+
+            if (sortValue === "low") {
+
+                filtered.sort((a, b) => a.price - b.price);
+
+            } else if (sortValue === "high") {
+
+                filtered.sort((a, b) => b.price - a.price);
+
+            } else if (sortValue === "name") {
+
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            }
+
+            currentProducts = filtered;
+
+            displayProducts(currentProducts);
+
+        }
+
+
+        // =====================================
+        // 9. SHARED SHOPPING CART
+        // =====================================
+
+        // IMPORTANT:
+        // This is the SAME cart key used in index.html.
+
+        const CART_KEY = "wickedFitsCart";
+
+
+        function getCart() {
+
+            try {
+
+                const cart = JSON.parse(
+                    localStorage.getItem(CART_KEY) || "[]"
+                );
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+        function saveCart(cart) {
+
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+        }
+
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const totalItems = cart.reduce((total, item) => {
+
+                return total + Number(item.quantity || 0);
+
+            }, 0);
+
+            document.getElementById("cartCount").textContent = totalItems;
+
+        }
+
+
+        function addToCart(product, button) {
+
+            const cart = getCart();
+
+            const cartProduct = {
+
+                id: product.id,
+                name: product.name,
+                price: Number(product.price),
+                image: product.image,
+                quantity: 1
+
+            };
+
+            const existingProduct = cart.find(item => {
+                return item.id === cartProduct.id;
+            });
+
+            if (existingProduct) {
+
+                existingProduct.quantity =
+                    Number(existingProduct.quantity || 0) + 1;
+
+            } else {
+
+                cart.push(cartProduct);
+
+            }
+
+            saveCart(cart);
+
+            updateCartCount();
+
+            const originalText = button.textContent;
+
+            button.textContent = "ADDED ✓";
+
+            button.style.background = "#ffffff";
+
+            setTimeout(() => {
+
+                button.textContent = originalText;
+                button.style.background = "";
+
+            }, 1500);
+
+        }
+
+
+        // UPDATE COUNT IF CART CHANGES IN ANOTHER TAB
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CART_KEY) {
+                updateCartCount();
+            }
+
+        });
+
+
+        // =====================================
+        // 10. SCROLL REVEAL
+        // =====================================
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+        // =====================================
+        // 11. INITIALIZE PAGE
+        // =====================================
+
+        displayProducts(bagProducts);
+
+        updateCartCount();
+
+    </script>
+
+</body>
+</html>

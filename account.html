@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | WICKED FITS</title>
+    <meta name="description" content="Create your WICKED FITS customer account and manage your shopping profile.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --dark: #111;
+            --white: #fff;
+            --grey: #aaa;
+            --border: #292929;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, .96);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            min-height: 78px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .nav-icons a:hover {
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        /* PAGE INTRO */
+        .page-intro {
+            padding: 65px 5% 45px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.94)),
+                url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85')
+                center/cover;
+        }
+
+        .page-intro p {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .page-intro h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(38px, 7vw, 65px);
+            text-transform: uppercase;
+        }
+
+        .page-intro h1 span {
+            color: var(--green);
+        }
+
+        .page-intro .subtitle {
+            color: #ccc;
+            letter-spacing: 0;
+            font-weight: 400;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* ACCOUNT LAYOUT */
+        .account-container {
+            max-width: 1150px;
+            margin: 55px auto 80px;
+            padding: 0 5%;
+        }
+
+        .account-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+            animation: rise .7s ease both;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .panel h2 span {
+            color: var(--green);
+        }
+
+        .panel-description {
+            color: var(--grey);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            color: white;
+            background: #080808;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 2px rgba(53,230,91,.1);
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--green);
+            color: #000;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-message {
+            margin-top: 14px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--green);
+            min-height: 18px;
+        }
+
+        .security-note {
+            margin-top: 18px;
+            color: #999;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* CUSTOMER DASHBOARD */
+        .dashboard {
+            display: none;
+            margin-top: 35px;
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 29px;
+        }
+
+        .welcome h2 span {
+            color: var(--green);
+        }
+
+        .welcome p {
+            font-size: 12px;
+            color: var(--grey);
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            padding: 10px 17px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: .3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--green);
+            color: black;
+            border-color: var(--green);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+            background: #111;
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .dashboard-card i {
+            color: var(--green);
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-card p {
+            color: var(--grey);
+            font-size: 11px;
+        }
+
+        .details-box {
+            background: #111;
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .details-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .details-box h3 span {
+            color: var(--green);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: 0;
+        }
+
+        .detail-row span:first-child {
+            color: var(--grey);
+        }
+
+        .detail-row span:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .orders-list {
+            color: var(--grey);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .order-item {
+            border-bottom: 1px solid var(--border);
+            padding: 13px 0;
+        }
+
+        .order-item:last-child {
+            border-bottom: 0;
+        }
+
+        .order-item strong {
+            color: white;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quick-links a {
+            background: #1b1b1b;
+            border: 1px solid var(--border);
+            padding: 12px 17px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .quick-links a:hover {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050505;
+            border-top: 1px solid var(--border);
+            padding: 45px 5% 20px;
+        }
+
+        .footer-content {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-content h3 {
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .footer-content h3 span {
+            color: var(--green);
+        }
+
+        .footer-content p,
+        .footer-content a {
+            color: #aaa;
+            font-size: 11px;
+            line-height: 2.2;
+        }
+
+        .footer-content a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 30px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: #777;
+            font-size: 10px;
+        }
+
+        @media(max-width: 950px) {
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .account-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">WICKED <span>FITS</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="shop.html">SHOP</a></li>
+            <li><a href="men.html">MEN</a></li>
+            <li><a href="women.html">WOMEN</a></li>
+            <li><a href="shoes.html">SHOES</a></li>
+            <li><a href="bags.html">BAGS</a></li>
+            <li><a href="jewelry.html">JEWELRY</a></li>
+            <li><a href="new-arrivals.html">NEW ARRIVALS</a></li>
+            <li><a href="checkout.html">CHECKOUT</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <a href="account.html" class="active" title="My Account">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="shopping-cart.html" title="Shopping Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-intro">
+    <p>WELCOME TO THE WICKED FITS COMMUNITY</p>
+    <h1>YOUR STYLE. <span>YOUR ACCOUNT.</span></h1>
+    <p class="subtitle">Create your account and keep your shopping organised.</p>
+</section>
+
+<main class="account-container">
+
+    <div class="account-layout" id="accountForms">
+
+        <!-- REGISTER -->
+        <section class="panel">
+            <h2>CREATE <span>ACCOUNT</span></h2>
+            <p class="panel-description">
+                New to WICKED FITS? Create a customer profile to get started.
+            </p>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail"
+                           placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPhone">Phone Number</label>
+                    <input type="tel" id="registerPhone"
+                           placeholder="07XXXXXXXX" required>
+                </div>
+
+                <button type="submit" class="main-btn">
+                    CREATE MY ACCOUNT <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <p class="form-message" id="registerMessage" role="status"></p>
+            </form>
+
+            <p class="security-note">
+                Preview mode: this form saves a basic profile in this browser.
+                It does not create a secure online account.
+            </p>
+        </section>
+
+        <!-- LOGIN -->
+        <section class="panel">
+            <h2>CUSTOMER <span>LOGIN</span></h2>
+            <p class="panel-description">
+                Already have a profile saved on this browser? Enter your email
+                to open the account preview.
+            </p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your registered email" required>
+                </div>
+
+                <button type="submit" class="main-btn">
+                    OPEN ACCOUNT PREVIEW <i class="fas fa-user"></i>
+                </button>
+
+                <p class="form-message" id="loginMessage" role="status"></p>
+            </form>
+
+            <p class="security-note">
+                This is not secure password-based login. Real authentication
+                must be connected to a protected server before launch.
+            </p>
+        </section>
+
+    </div>
+
+    <!-- CUSTOMER DASHBOARD -->
+    <section class="dashboard" id="dashboard">
+
+        <div class="dashboard-top">
+            <div class="welcome">
+                <h2>WELCOME BACK, <span id="customerName">CUSTOMER</span></h2>
+                <p>Your WICKED FITS customer dashboard.</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> CLOSE PREVIEW
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <i class="fas fa-user-circle"></i>
+                <h3>MY PROFILE</h3>
+                <p>View your customer details.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fas fa-box"></i>
+                <h3>MY ORDERS</h3>
+                <p>View orders saved in this browser.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>MY SHOPPING</h3>
+                <p>Continue shopping at WICKED FITS.</p>
+            </div>
+        </div>
+
+        <div class="details-box">
+            <h3>MY <span>PROFILE</span></h3>
+
+            <div class="detail-row">
+                <span>Full Name</span>
+                <span id="profileName">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Email Address</span>
+                <span id="profileEmail">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Phone Number</span>
+                <span id="profilePhone">-</span>
+            </div>
+        </div>
+
+        <div class="details-box">
+            <h3>MY <span>ORDERS</span></h3>
+            <div class="orders-list" id="ordersList">
+                No saved orders were found in this browser.
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <a href="index.html"><i class="fas fa-home"></i> HOME</a>
+            <a href="shop.html"><i class="fas fa-store"></i> SHOP NOW</a>
+            <a href="shopping-cart.html"><i class="fas fa-shopping-cart"></i> MY CART</a>
+            <a href="checkout.html"><i class="fas fa-credit-card"></i> CHECKOUT</a>
+            <a href="contact.html"><i class="fas fa-headset"></i> CONTACT US</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>WICKED <span>FITS</span></h3>
+            <p>
+                Own your style. Discover streetwear, sneakers, bags and
+                accessories made for people who stand out.
+            </p>
+        </div>
+
+        <div>
+            <h3>QUICK LINKS</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">Shop</a></p>
+            <p><a href="about.html">About Us</a></p>
+            <p><a href="contact.html">Contact Us</a></p>
+        </div>
+
+        <div>
+            <h3>MY ACCOUNT</h3>
+            <p><a href="account.html">My Profile</a></p>
+            <p><a href="shopping-cart.html">Shopping Cart</a></p>
+            <p><a href="checkout.html">Checkout</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 WICKED FITS. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+<script>
+    // WICKED FITS SHARED STORAGE
+    const CART_KEY = "wickedFitsCart";
+    const CUSTOMER_KEY = "wickedFitsCustomer";
+    const ORDERS_KEY = "wickedFitsPendingOrders";
+
+    const accountForms = document.getElementById("accountForms");
+    const dashboard = document.getElementById("dashboard");
+
+    // READ THE SHOPPING CART
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    // UPDATE THE CART ICON COUNT
+    function updateCartCount() {
+        const cart = getCart();
+
+        const total = cart.reduce((sum, item) => {
+            return sum + Number(item.quantity || 0);
+        }, 0);
+
+        document.getElementById("cartCount").textContent = total;
+    }
+
+    // READ SAVED CUSTOMER PROFILE
+    function getCustomer() {
+        try {
+            return JSON.parse(localStorage.getItem(CUSTOMER_KEY));
+        } catch (error) {
+            return null;
+        }
+    }
+
+    // SAVE A CUSTOMER PROFILE
+    function saveCustomer(customer) {
+        localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+    }
+
+    // OPEN THE CUSTOMER DASHBOARD
+    function showDashboard(customer) {
+        if (!customer) return;
+
+        accountForms.style.display = "none";
+        dashboard.style.display = "block";
+
+        document.getElementById("customerName").textContent =
+            customer.name;
+
+        document.getElementById("profileName").textContent =
+            customer.name;
+
+        document.getElementById("profileEmail").textContent =
+            customer.email;
+
+        document.getElementById("profilePhone").textContent =
+            customer.phone;
+
+        showOrders();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // REGISTER CUSTOMER PROFILE
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const customer = {
+            name: document.getElementById("registerName").value.trim(),
+            email: document.getElementById("registerEmail").value.trim().toLowerCase(),
+            phone: document.getElementById("registerPhone").value.trim()
+        };
+
+        if (!customer.name || !customer.email || !customer.phone) {
+            document.getElementById("registerMessage").textContent =
+                "Please complete all fields.";
+            return;
+        }
+
+        saveCustomer(customer);
+
+        document.getElementById("registerMessage").textContent =
+            "Customer profile saved in this browser.";
+
+        showDashboard(customer);
+    });
+
+    // OPEN SAVED CUSTOMER PROFILE
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail")
+            .value.trim().toLowerCase();
+
+        const customer = getCustomer();
+
+        if (!customer || customer.email !== email) {
+            document.getElementById("loginMessage").textContent =
+                "No matching profile found on this browser. Create a profile first.";
+            return;
+        }
+
+        showDashboard(customer);
+    });
+
+    // DISPLAY ORDERS SAVED BY THE CHECKOUT DEMO
+    function showOrders() {
+        const ordersList = document.getElementById("ordersList");
+
+        let orders = [];
+
+        try {
+            orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+        } catch (error) {
+            orders = [];
+        }
+
+        if (!Array.isArray(orders) || orders.length === 0) {
+            ordersList.textContent =
+                "No saved orders were found in this browser.";
+            return;
+        }
+
+        ordersList.replaceChildren();
+
+        orders.slice().reverse().forEach(order => {
+            const item = document.createElement("div");
+            item.className = "order-item";
+
+            const heading = document.createElement("strong");
+            heading.textContent = "Order " + (order.reference || "Preview");
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Subtotal: UGX " +
+                Number(order.subtotal || 0).toLocaleString("en-UG");
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + (order.status || "Not verified");
+
+            item.append(heading, details, status);
+            ordersList.appendChild(item);
+        });
+    }
+
+    // CLOSE THE ACCOUNT PREVIEW
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        dashboard.style.display = "none";
+        accountForms.style.display = "grid";
+        document.getElementById("loginForm").reset();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // MOBILE NAVIGATION
+    document.getElementById("menuToggle").addEventListener("click", function() {
+        document.getElementById("navLinks").classList.toggle("show");
+    });
+
+    // LOAD SAVED PROFILE WHEN PAGE OPENS
+    const savedCustomer = getCustomer();
+
+    if (savedCustomer) {
+        showDashboard(savedCustomer);
+    }
+
+    updateCartCount();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WICKED FITS | Secure Checkout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --dark: #151515;
+            --white: #fff;
+            --gray: #aaa;
+            --border: #303030;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        .top-bar {
+            background: var(--green);
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        header {
+            background: #0c0c0c;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            min-height: 80px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .cart-link {
+            position: relative;
+            font-size: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -13px;
+            width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .page-heading span {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(40px, 7vw, 65px);
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+
+        .page-heading p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .checkout-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 25px auto 90px;
+            display: grid;
+            grid-template-columns: 1.3fr .8fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 23px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 i {
+            color: var(--green);
+            margin-right: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #0b0b0b;
+            border: 1px solid #3b3b3b;
+            border-radius: 4px;
+            color: white;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--green);
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: var(--green);
+            background: rgba(53, 230, 91, .07);
+        }
+
+        .payment-option input {
+            accent-color: var(--green);
+        }
+
+        .payment-option i {
+            font-size: 23px;
+            color: var(--green);
+        }
+
+        .payment-option strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .payment-option small {
+            display: block;
+            color: var(--gray);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .payment-instructions {
+            background: #0b0b0b;
+            border: 1px solid #393939;
+            border-left: 3px solid var(--green);
+            padding: 18px;
+            margin-top: 18px;
+            border-radius: 4px;
+        }
+
+        .payment-instructions h3 {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .payment-instructions p {
+            color: #ccc;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .payment-number {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #181818;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
+        .payment-number strong {
+            color: var(--green);
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: var(--green);
+            border: none;
+            color: #000;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .order-items {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .order-item img {
+            width: 65px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #222;
+        }
+
+        .item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-details h3 {
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .item-details p {
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .item-price {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 17px 0;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .summary-line.total {
+            border-top: 1px solid #444;
+            padding-top: 18px;
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .summary-line.total strong {
+            color: var(--green);
+        }
+
+        .shipping-note {
+            color: var(--gray);
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .place-order {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            background: var(--green);
+            color: #000;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: .3s;
+        }
+
+        .place-order:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 45px 15px;
+            color: var(--gray);
+        }
+
+        .empty-cart i {
+            font-size: 45px;
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: var(--green);
+            color: #000;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .notice {
+            display: none;
+            padding: 14px;
+            margin-top: 15px;
+            border: 1px solid var(--green);
+            color: var(--green);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        footer {
+            border-top: 1px solid #292929;
+            text-align: center;
+            padding: 28px 15px;
+            color: #777;
+            font-size: 10px;
+        }
+
+        @media(max-width: 850px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                order: -1;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                width: 92%;
+                min-height: 70px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .checkout-container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        WICKED FITS — OWN YOUR STYLE. RULE YOUR STREET.
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">WICKED<span> FITS.</span></a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="shopping-cart.html">Cart</a>
+                <a href="checkout.html">Checkout</a>
+            </div>
+
+            <a href="shopping-cart.html" class="cart-link" aria-label="Shopping cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="page-heading">
+        <span>ALMOST YOURS</span>
+        <h1>SECURE CHECKOUT</h1>
+        <p>Complete your details and choose your Mobile Money payment method.</p>
+    </section>
+
+    <main class="checkout-container">
+
+        <section class="checkout-form">
+
+            <form id="checkoutForm">
+
+                <div class="panel">
+                    <h2><i class="fas fa-user"></i> Customer Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Contact Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="e.g. 07XXXXXXXX">
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="email">Email Address (Optional)</label>
+                            <input type="email" id="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="address">Delivery Address *</label>
+                            <textarea id="address" required placeholder="Enter your district, town, area and delivery details"></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="notes">Order Notes (Optional)</label>
+                            <textarea id="notes" placeholder="Size, colour or other delivery instructions"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><i class="fas fa-wallet"></i> Choose Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Airtel Money" checked>
+                        <i class="fas fa-mobile-screen-button"></i>
+                        <span>
+                            <strong>Airtel Money</strong>
+                            <small>Pay using Airtel Money</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="MTN Mobile Money">
+                        <i class="fas fa-mobile-screen-button"></i>
+                        <span>
+                            <strong>MTN Mobile Money</strong>
+                            <small>Pay using MTN MoMo</small>
+                        </span>
+                    </label>
+
+                    <div class="payment-instructions">
+                        <h3 id="paymentTitle">Airtel Money Payment Instructions</h3>
+                        <p>Send your order payment to the WICKED FITS number below. Confirm the recipient details displayed by your mobile money service before approving the payment.</p>
+
+                        <div class="payment-number">
+                            <strong id="paymentNumber">0753244436</strong>
+                            <button type="button" class="copy-btn" id="copyNumber">
+                                <i class="fas fa-copy"></i> COPY
+                            </button>
+                        </div>
+
+                        <p id="paymentSteps">
+                            1. Open Airtel Money on your phone.<br>
+                            2. Choose the option to send money.<br>
+                            3. Enter the WICKED FITS payment number above.<br>
+                            4. Enter the exact order amount.<br>
+                            5. Confirm the recipient name and complete payment.
+                        </p>
+
+                        <div class="form-group">
+                            <label for="payerPhone">Phone Number Used to Pay *</label>
+                            <input type="tel" id="payerPhone" required placeholder="Enter the number you paid from">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionId">Mobile Money Transaction ID *</label>
+                            <input type="text" id="transactionId" required placeholder="Enter the transaction reference">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><i class="fas fa-shield-halved"></i> Payment Confirmation</h2>
+                    <p style="font-size:11px;color:#aaa;line-height:1.8;">
+                        Only submit this form after making your Mobile Money payment.
+                        Your transaction reference will be included in the order details.
+                        A submitted reference is not automatic proof of payment; the store must verify it.
+                    </p>
+
+                    <button type="submit" class="place-order">
+                        SUBMIT ORDER <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="notice" id="orderNotice"></div>
+
+                    <a href="shopping-cart.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i> RETURN TO SHOPPING CART
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        <aside class="order-summary">
+            <div class="panel">
+                <h2><i class="fas fa-bag-shopping"></i> Your Order</h2>
+
+                <div class="order-items" id="orderItems"></div>
+
+                <div class="summary-line">
+                    <span>Items subtotal</span>
+                    <strong id="subtotal">UGX 0</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery fee</span>
+                    <strong>To be confirmed</strong>
+                </div>
+
+                <div class="summary-line total">
+                    <span>Order subtotal</span>
+                    <strong id="total">UGX 0</strong>
+                </div>
+
+                <p class="shipping-note">
+                    Delivery charges are not included in this subtotal.
+                    The store should confirm the delivery fee with you before final payment confirmation.
+                </p>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        © 2026 WICKED FITS. ALL RIGHTS RESERVED.
+        <br>OWN YOUR STYLE. RULE YOUR STREET.
+    </footer>
+
+    <script>
+        // =====================================
+        // 1. SHARED SHOPPING CART
+        // =====================================
+
+        const CART_KEY = "wickedFitsCart";
+
+        function getCart() {
+            try {
+                const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+                return Array.isArray(cart) ? cart : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        let cart = getCart();
+
+        function money(amount) {
+            return "UGX " + Number(amount).toLocaleString("en-UG");
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => {
+                return sum + Number(item.quantity || 0);
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        // =====================================
+        // 2. DISPLAY CART PRODUCTS
+        // =====================================
+
+        function displayOrder() {
+            const orderItems = document.getElementById("orderItems");
+            const subtotalElement = document.getElementById("subtotal");
+            const totalElement = document.getElementById("total");
+
+            orderItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                orderItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-cart-shopping"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products before checking out.</p>
+                        <a href="shop.html">START SHOPPING</a>
+                    </div>
+                `;
+
+                document.getElementById("checkoutForm").style.display = "none";
+                subtotalElement.textContent = money(0);
+                totalElement.textContent = money(0);
+                return;
+            }
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const quantity = Math.max(1, Number(item.quantity) || 1);
+                const price = Math.max(0, Number(item.price) || 0);
+                const itemTotal = price * quantity;
+
+                subtotal += itemTotal;
+
+                const row = document.createElement("div");
+                row.className = "order-item";
+
+                const image = document.createElement("img");
+                image.src = item.image || "";
+                image.alt = item.name || "WICKED FITS product";
+                image.onerror = function() {
+                    this.style.display = "none";
+                };
+
+                const details = document.createElement("div");
+                details.className = "item-details";
+
+                const name = document.createElement("h3");
+                name.textContent = item.name || "Product";
+
+                const quantityText = document.createElement("p");
+                quantityText.textContent = "Quantity: " + quantity;
+
+                details.append(name, quantityText);
+
+                const priceText = document.createElement("div");
+                priceText.className = "item-price";
+                priceText.textContent = money(itemTotal);
+
+                row.append(image, details, priceText);
+                orderItems.appendChild(row);
+            });
+
+            subtotalElement.textContent = money(subtotal);
+            totalElement.textContent = money(subtotal);
+        }
+
+        // =====================================
+        // 3. PAYMENT METHOD SWITCHING
+        // =====================================
+
+        const paymentNumber = document.getElementById("paymentNumber");
+        const paymentTitle = document.getElementById("paymentTitle");
+        const paymentSteps = document.getElementById("paymentSteps");
+
+        const paymentNumbers = {
+            "Airtel Money": "0753244436",
+            "MTN Mobile Money": "0777424897"
+        };
+
+        function updatePaymentInstructions() {
+            const selected = document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            ).value;
+
+            paymentNumber.textContent = paymentNumbers[selected];
+            paymentTitle.textContent = selected + " Payment Instructions";
+
+            if (selected === "MTN Mobile Money") {
+                paymentSteps.innerHTML = `
+                    1. Open MTN Mobile Money on your phone.<br>
+                    2. Choose the option to send money.<br>
+                    3. Enter the WICKED FITS payment number above.<br>
+                    4. Enter the exact order amount.<br>
+                    5. Confirm the recipient name and complete payment.
+                `;
+            } else {
+                paymentSteps.innerHTML = `
+                    1. Open Airtel Money on your phone.<br>
+                    2. Choose the option to send money.<br>
+                    3. Enter the WICKED FITS payment number above.<br>
+                    4. Enter the exact order amount.<br>
+                    5. Confirm the recipient name and complete payment.
+                `;
+            }
+        }
+
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+            input.addEventListener("change", updatePaymentInstructions);
+        });
+
+        // =====================================
+        // 4. COPY PAYMENT NUMBER
+        // =====================================
+
+        document.getElementById("copyNumber").addEventListener("click", async function() {
+            const number = paymentNumber.textContent;
+
+            try {
+                await navigator.clipboard.writeText(number);
+                this.innerHTML = '<i class="fas fa-check"></i> COPIED';
+            } catch (error) {
+                alert("Payment number: " + number);
+            }
+
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-copy"></i> COPY';
+            }, 1800);
+        });
+
+        // =====================================
+        // 5. SUBMIT ORDER
+        // =====================================
+
+        document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            cart = getCart();
+
+            if (cart.length === 0) {
+                alert("Your shopping cart is empty.");
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => {
+                return sum + (
+                    Number(item.price || 0) *
+                    Math.max(1, Number(item.quantity) || 1)
+                );
+            }, 0);
+
+            const selectedPayment = document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            ).value;
+
+            const order = {
+                orderReference: "WF-" + Date.now(),
+                customer: {
+                    fullName: document.getElementById("fullName").value.trim(),
+                    phone: document.getElementById("phone").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    address: document.getElementById("address").value.trim(),
+                    notes: document.getElementById("notes").value.trim()
+                },
+                payment: {
+                    method: selectedPayment,
+                    businessNumber: paymentNumbers[selectedPayment],
+                    payerPhone: document.getElementById("payerPhone").value.trim(),
+                    transactionId: document.getElementById("transactionId").value.trim()
+                },
+                items: cart,
+                subtotal: subtotal,
+                status: "Pending payment verification",
+                createdAt: new Date().toISOString()
+            };
+
+            // DEMO ONLY:
+            // This stores the order in this browser, not on a business server.
+            try {
+                const savedOrders = JSON.parse(
+                    localStorage.getItem("wickedFitsOrders") || "[]"
+                );
+
+                savedOrders.push(order);
+
+                localStorage.setItem(
+                    "wickedFitsOrders",
+                    JSON.stringify(savedOrders)
+                );
+
+                const notice = document.getElementById("orderNotice");
+
+                notice.style.display = "block";
+                notice.innerHTML = `
+                    <strong>Order details saved on this device.</strong><br>
+                    Reference: ${order.orderReference}<br>
+                    Payment status: Pending verification.<br><br>
+                    This demo has not sent your order to WICKED FITS.
+                    Contact the store to have the payment and order verified.
+                `;
+
+                // Keep the cart so the customer can still review it.
+                notice.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            } catch (error) {
+                alert("Unable to save the order on this device. Please try again.");
+            }
+        });
+
+        // =====================================
+        // 6. INITIALIZE CHECKOUT
+        // =====================================
+
+        updateCartCount();
+        displayOrder();
+        updatePaymentInstructions();
+    </script>
+
+</body>
+</html>

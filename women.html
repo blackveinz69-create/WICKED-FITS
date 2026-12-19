@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WICKED FITS | Women's Collection</title>
+    <meta name="description" content="Explore women's streetwear, hoodies, tops, jackets, trousers and more at WICKED FITS.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           1. GLOBAL SETTINGS
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --green: #35e65b;
+            --black: #080808;
+            --white: #ffffff;
+            --gray: #a5a5a5;
+            --dark: #151515;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* =========================
+           2. PROMOTION BAR
+        ========================== */
+
+        .top-bar {
+            background: var(--green);
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* =========================
+           3. NAVIGATION
+        ========================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, .97);
+            border-bottom: 1px solid #252525;
+            backdrop-filter: blur(15px);
+        }
+
+        .navbar {
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .nav-icons a:hover {
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 23px;
+        }
+
+        /* =========================
+           4. PAGE HERO
+        ========================== */
+
+        .women-hero {
+            min-height: 530px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.55), rgba(0,0,0,.12)),
+                url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85') center/cover;
+        }
+
+        .women-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, var(--black), transparent 35%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            animation: revealHero 1s ease both;
+        }
+
+        .hero-content small {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 5px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(60px, 10vw, 110px);
+            line-height: .95;
+            text-transform: uppercase;
+            margin: 20px 0;
+        }
+
+        .hero-content h1 span {
+            display: block;
+            color: var(--green);
+        }
+
+        .hero-content p {
+            max-width: 500px;
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            background: var(--green);
+            color: #000;
+            border: 1px solid var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--green);
+            transform: translateY(-4px);
+        }
+
+        @keyframes revealHero {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           5. COLLECTION INTRO
+        ========================== */
+
+        .intro {
+            padding: 65px 0 30px;
+            text-align: center;
+        }
+
+        .intro span {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .intro h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(35px, 5vw, 55px);
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+
+        .intro p {
+            color: var(--gray);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           6. CATEGORY FILTERS
+        ========================== */
+
+        .shop-controls {
+            padding: 25px 0 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .filter-btn {
+            padding: 10px 17px;
+            border: 1px solid #444;
+            background: transparent;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: #000;
+        }
+
+        .sort-control select {
+            padding: 11px 15px;
+            background: #181818;
+            color: white;
+            border: 1px solid #444;
+            outline: none;
+            font-size: 11px;
+        }
+
+        /* =========================
+           7. PRODUCT GRID
+        ========================== */
+
+        .products-section {
+            padding-bottom: 100px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            background: #171717;
+            transition: .35s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.3);
+        }
+
+        .product-image {
+            height: 310px;
+            position: relative;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .product-image img {
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-label {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: var(--green);
+            color: #000;
+            padding: 6px 10px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-category {
+            color: var(--green);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .product-actions button {
+            flex: 1;
+            padding: 11px 5px;
+            background: var(--green);
+            color: #000;
+            border: none;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .product-actions button:hover {
+            background: white;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            color: var(--gray);
+            padding: 50px 10px;
+            font-size: 14px;
+        }
+
+        /* =========================
+           8. PROMOTIONAL BANNER
+        ========================== */
+
+        .promo {
+            min-height: 370px;
+            display: flex;
+            align-items: center;
+            padding: 60px 9%;
+            background:
+                linear-gradient(90deg, #000, rgba(0,0,0,.75), transparent),
+                url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85') center/cover;
+        }
+
+        .promo-content {
+            max-width: 600px;
+        }
+
+        .promo small {
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .promo h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(40px, 7vw, 75px);
+            line-height: 1;
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .promo h2 span {
+            color: var(--green);
+        }
+
+        .promo p {
+            color: #ddd;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           9. FOOTER
+        ========================== */
+
+        footer {
+            padding: 65px 0 20px;
+            background: #050505;
+            border-top: 1px solid #252525;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-about p {
+            max-width: 300px;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+
+        .footer-column h3 {
+            color: var(--green);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #999;
+            font-size: 11px;
+            margin-bottom: 12px;
+            transition: .3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--green);
+            padding-left: 5px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #444;
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--green);
+            color: #000;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #252525;
+            padding-top: 20px;
+            margin-top: 45px;
+            color: #777;
+            font-size: 10px;
+        }
+
+        /* =========================
+           10. RESPONSIVE DESIGN
+        ========================== */
+
+        @media(max-width: 1100px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                position: relative;
+                min-height: 75px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: -5.5%;
+                width: 111%;
+                padding: 25px 6%;
+                background: #101010;
+                flex-direction: column;
+                align-items: flex-start;
+                border-top: 1px solid #333;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-icons {
+                gap: 13px;
+            }
+
+            .women-hero {
+                min-height: 500px;
+                background-position: 60% center;
+            }
+
+            .hero-content h1 {
+                font-size: 65px;
+            }
+
+            .hero-content p {
+                font-size: 11px;
+            }
+
+            .shop-controls {
+                align-items: flex-start;
+            }
+
+            .filter-buttons {
+                gap: 6px;
+            }
+
+            .filter-btn {
+                padding: 9px 11px;
+                font-size: 9px;
+            }
+
+            .product-grid {
+                gap: 10px;
+            }
+
+            .product-image {
+                height: 195px;
+            }
+
+            .product-info {
+                padding: 11px;
+            }
+
+            .product-info h3 {
+                font-size: 11px;
+            }
+
+            .product-price {
+                font-size: 12px;
+            }
+
+            .product-actions button {
+                font-size: 8px;
+                padding: 10px 3px;
+            }
+
+            .promo {
+                min-height: 350px;
+                background-position: 60% center;
+            }
+
+            .footer-grid {
+                gap: 25px 15px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PROMOTION BAR -->
+
+    <div class="top-bar">
+        FREE STYLE. FREE EXPRESSION. WICKED FITS.
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                WICKED<span> FITS.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html" class="active">Women</a></li>
+                <li><a href="shoes.html">Shoes</a></li>
+                <li><a href="bags.html">Bags</a></li>
+                <li><a href="jewelry.html">Jewelry</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="account.html" aria-label="My account">
+                    <i class="far fa-user"></i>
+                </a>
+
+                <a href="shopping-cart.html" class="cart-icon" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- WOMEN'S HERO POSTER -->
+
+    <section class="women-hero">
+
+        <div class="hero-content">
+
+            <small>WICKED FITS WOMEN'S COLLECTION</small>
+
+            <h1>
+                OWN YOUR
+                <span>POWER.</span>
+            </h1>
+
+            <p>
+                Express your confidence with bold streetwear,
+                modern outfits and standout fashion.
+                Discover your look and make every outfit count.
+            </p>
+
+            <a href="#collection" class="btn">
+                SHOP WOMEN'S COLLECTION
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- COLLECTION INTRO -->
+
+    <section class="intro container">
+
+        <span>CONFIDENCE LOOKS GOOD ON YOU</span>
+
+        <h2>WOMEN'S COLLECTION</h2>
+
+        <p>
+            From everyday streetwear to statement outfits,
+            find pieces that express your personality.
+        </p>
+
+    </section>
+
+    <!-- FILTERS AND PRODUCTS -->
+
+    <main class="products-section container" id="collection">
+
+        <div class="shop-controls">
+
+            <div class="filter-buttons">
+
+                <button class="filter-btn active" data-category="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-category="tops">
+                    Tops
+                </button>
+
+                <button class="filter-btn" data-category="hoodies">
+                    Hoodies
+                </button>
+
+                <button class="filter-btn" data-category="jackets">
+                    Jackets
+                </button>
+
+                <button class="filter-btn" data-category="trousers">
+                    Trousers
+                </button>
+
+                <button class="filter-btn" data-category="dresses">
+                    Dresses
+                </button>
+
+            </div>
+
+            <div class="sort-control">
+                <select id="sortProducts" aria-label="Sort products">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="az">Name: A to Z</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <!-- PRODUCTS ARE GENERATED BY JAVASCRIPT -->
+
+        </div>
+
+        <div class="no-products" id="noProducts">
+            <i class="fas fa-face-frown"></i>
+            <p>No products found in this collection.</p>
+        </div>
+
+    </main>
+
+    <!-- PROMOTIONAL POSTER -->
+
+    <section class="promo">
+
+        <div class="promo-content">
+
+            <small>THE WICKED WOMAN</small>
+
+            <h2>
+                BOLD LOOKS.
+                <span>BIG ENERGY.</span>
+            </h2>
+
+            <p>
+                Your style tells your story.
+                Make it fearless, make it unique,
+                and make it WICKED.
+            </p>
+
+            <a href="shop.html" class="btn">
+                EXPLORE ALL COLLECTIONS
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="logo">
+                        WICKED<span> FITS.</span>
+                    </a>
+
+                    <p>
+                        Your destination for modern streetwear,
+                        premium clothing, sneakers, bags and jewelry.
+                        Own your style. Rule your street.
+                    </p>
+
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+                </div>
+
+                <div class="footer-column">
+                    <h3>QUICK LINKS</h3>
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="men.html">Men</a>
+                    <a href="women.html">Women</a>
+                    <a href="new-arrivals.html">New Arrivals</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>CUSTOMER CARE</h3>
+                    <a href="account.html">My Account</a>
+                    <a href="shopping-cart.html">Shopping Cart</a>
+                    <a href="checkout.html">Checkout</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="about.html">About Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>COLLECTIONS</h3>
+                    <a href="shoes.html">Sneakers</a>
+                    <a href="bags.html">Bags</a>
+                    <a href="jewelry.html">Jewelry</a>
+                    <a href="shop.html">All Clothing</a>
+                    <a href="new-arrivals.html">Latest Drops</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 WICKED FITS. ALL RIGHTS RESERVED.
+                OWN YOUR STYLE. RULE YOUR STREET.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT FUNCTIONALITY
+    ========================== -->
+
+    <script>
+
+        // 1. MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+
+        // 2. WOMEN'S PRODUCT DATABASE
+
+        const womenProducts = [
+
+            {
+                id: "WF201",
+                name: "Women's Oversized Hoodie",
+                category: "hoodies",
+                price: 85000,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+                label: "BEST SELLER"
+            },
+
+            {
+                id: "WF202",
+                name: "Urban Women's Jacket",
+                category: "jackets",
+                price: 125000,
+                image: "https://images.unsplash.com/photo-1548624149-fb3b6b1a8f8c?auto=format&fit=crop&w=700&q=80",
+                label: "TRENDING"
+            },
+
+            {
+                id: "WF203",
+                name: "Classic Women's T-Shirt",
+                category: "tops",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80",
+                label: "NEW"
+            },
+
+            {
+                id: "WF204",
+                name: "Women's Streetwear Trousers",
+                category: "trousers",
+                price: 90000,
+                image: "https://images.unsplash.com/photo-1506629905607-d9f8b4b9e5a2?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR"
+            },
+
+            {
+                id: "WF205",
+                name: "Women's Fashion Dress",
+                category: "dresses",
+                price: 110000,
+                image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+                label: "NEW DROP"
+            },
+
+            {
+                id: "WF206",
+                name: "Premium Crop Top",
+                category: "tops",
+                price: 55000,
+                image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80",
+                label: "TRENDING"
+            },
+
+            {
+                id: "WF207",
+                name: "Women's Casual Hoodie",
+                category: "hoodies",
+                price: 78000,
+                image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR"
+            },
+
+            {
+                id: "WF208",
+                name: "Women's Denim Jacket",
+                category: "jackets",
+                price: 135000,
+                image: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=80",
+                label: "LIMITED"
+            },
+
+            {
+                id: "WF209",
+                name: "Women's Cargo Pants",
+                category: "trousers",
+                price: 95000,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                label: "BEST SELLER"
+            },
+
+            {
+                id: "WF210",
+                name: "Street Style Mini Dress",
+                category: "dresses",
+                price: 105000,
+                image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
+                label: "NEW"
+            },
+
+            {
+                id: "WF211",
+                name: "Women's Graphic T-Shirt",
+                category: "tops",
+                price: 50000,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR"
+            },
+
+            {
+                id: "WF212",
+                name: "Premium Women's Jacket",
+                category: "jackets",
+                price: 145000,
+                image: "https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=700&q=80",
+                label: "EXCLUSIVE"
+            }
+
+        ];
+
+
+        // 3. PRODUCT DISPLAY
+
+        const productGrid = document.getElementById("productGrid");
+        const noProducts = document.getElementById("noProducts");
+
+        function formatPrice(price) {
+
+            return "UGX " + Number(price).toLocaleString("en-US");
+
+        }
+
+
+        function displayProducts(products) {
+
+            productGrid.innerHTML = "";
+
+            if (products.length === 0) {
+
+                noProducts.style.display = "block";
+                return;
+
+            }
+
+            noProducts.style.display = "none";
+
+            products.forEach(product => {
+
+                const card = document.createElement("article");
+
+                card.className = "product-card";
+
+                const image = document.createElement("div");
+                image.className = "product-image";
+
+                const label = document.createElement("span");
+                label.className = "product-label";
+                label.textContent = product.label;
+
+                const img = document.createElement("img");
+                img.src = product.image;
+                img.alt = product.name;
+                img.loading = "lazy";
+
+                img.onerror = function() {
+                    this.style.opacity = "0.25";
+                    this.alt = "Product image unavailable";
+                };
+
+                image.append(label, img);
+
+                const info = document.createElement("div");
+                info.className = "product-info";
+
+                const category = document.createElement("small");
+                category.className = "product-category";
+                category.textContent = product.category;
+
+                const name = document.createElement("h3");
+                name.textContent = product.name;
+
+                const price = document.createElement("div");
+                price.className = "product-price";
+                price.textContent = formatPrice(product.price);
+
+                const actions = document.createElement("div");
+                actions.className = "product-actions";
+
+                const addButton = document.createElement("button");
+                addButton.type = "button";
+                addButton.className = "add-cart";
+                addButton.textContent = "ADD TO CART";
+
+                addButton.addEventListener("click", function() {
+                    addToCart(product, addButton);
+                });
+
+                actions.appendChild(addButton);
+                info.append(category, name, price, actions);
+                card.append(image, info);
+
+                productGrid.appendChild(card);
+
+            });
+
+        }
+
+
+        // 4. CATEGORY FILTERING
+
+        let currentCategory = "all";
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                currentCategory = this.dataset.category;
+
+                applyFilters();
+
+            });
+
+        });
+
+
+        // 5. PRODUCT SORTING
+
+        const sortProducts = document.getElementById("sortProducts");
+
+        sortProducts.addEventListener("change", applyFilters);
+
+
+        function applyFilters() {
+
+            let filtered = [...womenProducts];
+
+            if (currentCategory !== "all") {
+
+                filtered = filtered.filter(product => {
+                    return product.category === currentCategory;
+                });
+
+            }
+
+            const sortValue = sortProducts.value;
+
+            if (sortValue === "low") {
+
+                filtered.sort((a, b) => a.price - b.price);
+
+            } else if (sortValue === "high") {
+
+                filtered.sort((a, b) => b.price - a.price);
+
+            } else if (sortValue === "az") {
+
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            }
+
+            displayProducts(filtered);
+
+        }
+
+
+        // 6. SHARED SHOPPING CART
+        // This key MUST match index.html and shop.html.
+
+        const CART_KEY = "wickedFitsCart";
+
+
+        function getCart() {
+
+            try {
+
+                const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const totalItems = cart.reduce((total, item) => {
+                return total + Number(item.quantity || 0);
+            }, 0);
+
+            document.getElementById("cartCount").textContent = totalItems;
+
+        }
+
+
+        // 7. ADD WOMEN'S PRODUCT TO SHARED CART
+
+        function addToCart(product, button) {
+
+            const cart = getCart();
+
+            const existingProduct = cart.find(item => {
+                return item.id === product.id;
+            });
+
+            if (existingProduct) {
+
+                existingProduct.quantity++;
+
+            } else {
+
+                cart.push({
+
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+
+                });
+
+            }
+
+            try {
+
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+                updateCartCount();
+
+                const originalText = button.textContent;
+
+                button.textContent = "ADDED ✓";
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 1500);
+
+            } catch (error) {
+
+                alert("Unable to save your cart. Please check your browser storage.");
+
+            }
+
+        }
+
+
+        // 8. INITIALIZE PAGE
+
+        displayProducts(womenProducts);
+        updateCartCount();
+
+
+        // 9. UPDATE CART COUNT IF ANOTHER TAB CHANGES IT
+
+        window.addEventListener("storage", function(event) {
+
+            if (event.key === CART_KEY) {
+                updateCartCount();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
